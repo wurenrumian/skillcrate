@@ -1,76 +1,45 @@
 ---
 name: comfortable-diff
-description: Report the important changes on the current branch as a readable per-file summary: what each file added and changed, plus a short overall report. Use when the user asks what changed, wants a branch, commit range, or diff summarized, or needs a quick change report.
+description: Summarize branch changes relative to the mainline into a clear, low-noise report showing what was added, changed, or removed per file plus a brief summary.
 ---
 
 # Comfortable Diff
 
-A comfortable diff is a short change report for humans. Default job: show what the current branch changed relative to the mainline, one file at a time — what was added, what was changed — then a brief summary.
+Produce a short, readable change report for humans. By default, show what the current branch changed relative to the mainline, one file at a time (what was added, changed, or removed), followed by a brief summary.
 
 Do not produce risk scores, evidence-label systems, review orders, or audit checklists unless the user asks.
 
 ## Scope
 
-Default: the current branch against the mainline.
+Default to comparing the current branch against the mainline:
 
-- Find the base: `git merge-base HEAD main` (or `master`, `origin/main`).
-- List commits: `git log --oneline <base>..HEAD`.
-- List files: `git diff --stat <base>..HEAD`, then read the per-file diff.
-- If the user names a range, PR, staged changes, or the working tree, use that instead.
-- State the scope in one line at the top of the report.
+- Resolve the base with `git merge-base HEAD main` (falling back to `master` or `origin/main`). If no mainline base can be resolved or HEAD is in an ambiguous state, state that clearly instead of guessing.
+- Inspect commit history with `git log --oneline <base>..HEAD` and file stats with `git diff --stat <base>..HEAD`, then read diffs only for files that matter.
+- If the user specifies a commit range, PR, staged changes, or working tree, use that scope instead.
+- State the resolved scope in one line near the top of the report.
+- Open surrounding code outside the diff only when a hunk is unclear.
 
-## Read in this order
+## Noise and Large Diffs
 
-1. **Commits** — messages give the intent and the natural grouping.
-2. **Stat** — which files matter, which are noise.
-3. **Per-file diff** — only for the files that matter; open surrounding code only when a hunk is unclear.
+- Give lockfiles, generated files, build artifacts, vendored code, binaries, and snapshots at most one line or table row; never describe them line by line.
+- For large diffs or large files, describe the shape of the change and the key hunks rather than covering every line.
 
-## Skip the noise
+## Per-File Breakdown
 
-Lockfiles, generated code, build output, vendored dependencies, binaries, and snapshots get one line (or one row) at most. Never describe them line by line.
-
-Large diff: describe the shape of the change and the few important hunks. Do not try to cover every line.
-
-## Report shape
-
-```markdown
-## Summary
-
-<3–5 sentences: what the branch does and the main areas touched.>
-
-## Commits
-
-- `abc1234` message
-- `def5678` message
-
-## Files
-
-### `path/to/file`
-
-- **Added:** ...
-- **Changed:** ...
-- **Removed:** ...
-
-...
-```
-
-`Commits` is optional — include it when there are several distinct commits and the messages carry useful intent.
-
-## Per-file rules
-
-- 1–4 bullets; include only the labels that apply: Added / Changed / Removed.
-- Say the behavior or structure change concretely: "adds retry with backoff to the upload path", not "improves logic".
-- Name functions, flags, config keys, and endpoints that actually appear in the diff.
-- Order files by importance, not alphabetically.
-- Fold trivial files (typos, formatting) into one line at the end.
+- Order files by importance, placing trivial changes (such as typos or formatting) together on a single line at the end.
+- Use 1–4 concise bullets per file with only the labels that apply (`Added`, `Changed`, `Removed`).
+- For whole-file additions or deletions, state that the entire file was added or removed and summarize its purpose or what it contained.
+- Describe concrete behavior, interface, or structure changes, naming only functions, flags, config keys, or endpoints that appear in the diff.
 
 ## Accuracy
 
-- Only state what the diff or commit message supports.
-- If something looks changed but is not visible in the diff, say "not shown in the diff".
-- Do not infer intent the commits do not support; ask when it matters.
-- Do not claim tests were run unless they were.
+- State only what the diff or commit messages support.
+- If a change appears implied but is not visible in the diff, say it is not shown in the diff.
+- Do not infer intent unsupported by the commits or diff; note uncertainty plainly when it matters.
 
-## Tone
+## Output Format
 
-Short, flat, concrete. No praise, no filler, no raw diff unless the user asks for it.
+- Start with a one-line scope note and a concise `Summary` (3–5 sentences covering what the branch does and the main areas touched).
+- Include a brief `Commits` list only when multiple commits add helpful context beyond the summary; omit it for single-commit or noisy message histories.
+- Follow with `Files`, using `### path/to/file` headings and `Added` / `Changed` / `Removed` bullets, ending with any one-line trivial file rollup.
+- Keep the tone short, flat, and concrete—no praise, filler, or raw diff dumps unless requested.
