@@ -1,9 +1,9 @@
 ---
-name: comfortable-diff
+name: diff-brief
 description: Summarize branch changes relative to the mainline into a clear, low-noise report showing what was added, changed, or removed per file plus a brief summary.
 ---
 
-# Comfortable Diff
+# Diff Brief
 
 Produce a short, readable change report for humans. By default, show what the current branch changed relative to the mainline, one file at a time (what was added, changed, or removed), followed by a brief summary.
 

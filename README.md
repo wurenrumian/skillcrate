@@ -14,7 +14,7 @@
 | `project-memory` | 项目根 `./tmp/` 的过程记忆、实验记录、当前状态 | — |
 | `host-memory` | 主机级记忆（`~/host-memory`）、本机巡检、配置同步 | — |
 | `file-conversion-toolkit` | 本地文件格式转换的类型路由（docx / pdf / md / epub / 音视频） | — |
-| `comfortable-diff` | 当前分支的改动汇报：按文件列出新增了什么、改了什么，再给一段简要总结 | — |
+| `diff-brief` | 当前分支的改动汇报：按文件列出新增了什么、改了什么，再给一段简要总结 | — |
 
 ## 关系
 
@@ -26,7 +26,7 @@ informed-decision ─ 决策记录 ──────────▶ project-mem
 geeklens ────────── 先读透源码 ───────▶ informed-decision
 host-memory ─────── 边界划分 ─────────▶ project-memory
 file-conversion-toolkit ── 独立
-comfortable-diff ── 独立
+diff-brief ── 独立
 ```
 
 `geeklens` 触发时必须加载 `calm-explain` 的讲解协议（风格唯一来源），产物按 `project-memory` 的约定落在 `./tmp/annotated/`；`informed-decision` 复用同一套讲解风格，决策记录走 project-memory。这三方接口是契约：改 `calm-explain` 的风格规则或 `project-memory` 的落盘约定，要同时改所有引用方（见 `AGENTS.md` §3）。

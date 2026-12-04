@@ -1,4 +1,4 @@
-# comfortable-diff
+# diff-brief
 
 Report the important changes on the current branch as a readable per-file summary: what each file added and changed, plus a short overall report. No risk scores, no evidence-label system, no audit checklist.
 
@@ -20,20 +20,20 @@ The report is: summary → optional commit list → per-file notes. Files are or
 
 ## Install
 
-Copy or symlink this directory into the agent's skills folder, keeping the directory name equal to the `name:` field in the frontmatter (`comfortable-diff`):
+Copy or symlink this directory into the agent's skills folder, keeping the directory name equal to the `name:` field in the frontmatter (`diff-brief`):
 
 ```powershell
 # OpenCode
-Copy-Item -Recurse . "$env:USERPROFILE\.config\opencode\skills\comfortable-diff"
+Copy-Item -Recurse . "$env:USERPROFILE\.config\opencode\skills\diff-brief"
 
 # Claude
-Copy-Item -Recurse . "$env:USERPROFILE\.claude\skills\comfortable-diff"
+Copy-Item -Recurse . "$env:USERPROFILE\.claude\skills\diff-brief"
 ```
 
 Or with the Skills CLI (installs just this skill from the `skillcrate` monorepo):
 
 ```bash
-npx skills add wurenrumian/skillcrate --skill comfortable-diff --global --yes
+npx skills add wurenrumian/skillcrate --skill diff-brief --global --yes
 ```
 
 ## Contents
