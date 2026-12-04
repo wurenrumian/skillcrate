@@ -3,10 +3,12 @@
 An agent skill for explaining things well.
 
 `calm-explain` writes the way a patient colleague would draw on a whiteboard:
-a skeleton of named parts and a concept table up front, then one block per
+a route of question-named parts and a concept table up front, then one block per
 section in dependency order, closing by fitting the parts back into the
-skeleton. The reader sets their own pace; the skill decides what is in view at
-any point — never more than a handful of new concepts per section.
+skeleton and handing the reader a short teach-back task. Each block opens with
+its position, lands one load-bearing conclusion, and marks what can be skimmed
+or deferred. The reader sets their own pace; the skill decides what is in view
+at any point — never more than a handful of new concepts per section.
 
 ## When it applies
 
@@ -18,16 +20,27 @@ not say "explain". Also for requests like 讲讲 / 解释一下 / 分层讲 / �
 
 `SKILL.md` fixes the shape of the answer:
 
-1. **Skeleton up front.** 3–7 named parts, one sentence on how they connect, a
-   table of the core concepts (name + one-line gloss), then a transition
-   that names the order the blocks will follow. No mechanism, no numbers, no
-   identifiers.
-2. **One block per section.** Each section fills in a single block — what it
-   is, why it exists, how it joins its neighbours — and closes with a
-   transition sentence. Sections follow dependency order; a different order is
-   announced with a reason.
-3. **Close.** Bring the skeleton back and say in one sentence what each block
-   now holds.
+1. **Skeleton up front.** One sentence saying who the reader will be able to
+   explain this to; 3–7 *question-named* parts; one sentence on how they
+   connect; a table of the core concepts (name + one-line gloss); and a
+   transition naming the order. Mark what can be skimmed and what is deferred.
+   No mechanism, no numbers, no identifiers.
+2. **One block per section.** Each block opens with its position (`第 k/n 块`)
+   and, when needed, what the previous block left behind. It answers three
+   things — what it is, why it exists, how it joins its neighbours — and lands
+   one load-bearing conclusion; a transition says what this block closed and
+   what the next one picks up when the join is not obvious. Sections follow
+   dependency order; a different order is announced with a reason.
+3. **Close.** Bring the skeleton back in one sentence, then hand over a
+   teach-back task: say it in your own words without internal identifiers,
+   return to the source where you stumble, and answer one boundary question
+   (a counterexample or a fitting analogy). No script.
+
+When the reader tries it, act as a listener: mirror what was clear, name one
+place a listener would get stuck, offer two ways to phrase that step, and ask
+one real audience question — no interrogation. For a small question, keep only
+a one-line teach-back task; save the gap check and boundary question for
+difficult material.
 
 A block is one cluster of related concepts, capped at 7 new concepts the reader
 must hold at once. Blocks are cut by *the problem being solved*, not by files,
@@ -56,8 +69,9 @@ carry **源码事实 / 推断 / 待验证** (or **原文事实** for documents).
 ## Pairs with geeklens
 
 When `geeklens` produces an annotated reading edition, `calm-explain` is the
-explanation protocol for it: geeklens owns the artifact shape, calm-explain owns
-the explanation style and evidence labels. `calm-explain` also works on its own.
+explanation protocol for it: geeklens owns the artifact shape and its
+"讲给别人听" route, calm-explain owns the explanation style, evidence labels and
+the teach-back / boundary check. `calm-explain` also works on its own.
 
 ## Install
 
@@ -80,11 +94,12 @@ npx skills add wurenrumian/skillcrate --skill calm-explain --global --yes
 
 ## Contents
 
-- `SKILL.md` — the skill itself: the document shape, block size, concept
-  naming, diagram placement, and the voice rules.
-- `reference/examples.md` — an opening skeleton, a block section with deferred
-  identifiers, a long-document skeleton, a term card, a Mermaid sequence
-  diagram.
+- `SKILL.md` — the skill itself: the question-led shape, block size, concept
+  naming, attention markers, teach-back closing, diagram placement, and the
+  voice rules.
+- `reference/examples.md` — a question-led opening skeleton, a block section with
+  deferred identifiers, a long-document skeleton, a term card, a Mermaid
+  sequence diagram, and a teach-back closing.
 - `reference/math.md` — LaTeX and symbol conventions for answers that carry
   formulas.
 
