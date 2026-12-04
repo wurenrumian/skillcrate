@@ -1,45 +1,45 @@
 ---
 name: diff-brief
-description: Summarize branch changes relative to the mainline into a clear, low-noise report showing what was added, changed, or removed per file plus a brief summary.
+description: 当需要将当前分支相对主干的改动整理成一份清晰、低噪音的变更简报（按文件列出 Added / Changed / Removed 并附简要总结）时使用。
 ---
 
-# Diff Brief
+# 改动简报（diff-brief）
 
-Produce a short, readable change report for humans. By default, show what the current branch changed relative to the mainline, one file at a time (what was added, changed, or removed), followed by a brief summary.
+生成一份简短、易读的改动说明。默认任务：对比当前分支与主干分支的变更，按文件逐一列出新增、修改或删除了什么，最后附一段简要总结。
 
-Do not produce risk scores, evidence-label systems, review orders, or audit checklists unless the user asks.
+除非用户明确要求，否则不要输出风险评分、证据标签体系、审阅顺序或审计清单。
 
-## Scope
+## 范围
 
-Default to comparing the current branch against the mainline:
+默认对比当前分支与主干分支：
 
-- Resolve the base with `git merge-base HEAD main` (falling back to `master` or `origin/main`). If no mainline base can be resolved or HEAD is in an ambiguous state, state that clearly instead of guessing.
-- Inspect commit history with `git log --oneline <base>..HEAD` and file stats with `git diff --stat <base>..HEAD`, then read diffs only for files that matter.
-- If the user specifies a commit range, PR, staged changes, or working tree, use that scope instead.
-- State the resolved scope in one line near the top of the report.
-- Open surrounding code outside the diff only when a hunk is unclear.
+- 使用 `git merge-base HEAD main` 确定基准提交（若无 `main`，依次回退尝试 `master` 或 `origin/main`）。若无法确定主干基准或 `HEAD` 状态不明确，直接说明情况，不要猜测。
+- 通过 `git log --oneline <base>..HEAD` 查看提交历史，通过 `git diff --stat <base>..HEAD` 查看文件变更统计，然后仅读取重要文件的具体 diff。
+- 如果用户指定了 commit 范围、PR、暂存区或工作区，则改用用户指定的范围。
+- 在报告开头用一行文字写明本次分析的对比范围。
+- 仅当某段 diff 上下文不清晰时，才去查看 diff 之外的周边代码。
 
-## Noise and Large Diffs
+## 噪音与大 Diff 处理
 
-- Give lockfiles, generated files, build artifacts, vendored code, binaries, and snapshots at most one line or table row; never describe them line by line.
-- For large diffs or large files, describe the shape of the change and the key hunks rather than covering every line.
+- lockfile、自动生成代码、构建产物、vendored 依赖、二进制文件和快照文件最多占一行或表格中的一行，绝不逐行展开描述。
+- 遇到大 diff 或大文件时，概括整体改动轮廓与核心代码段，不要试图覆盖每一行变更。
 
-## Per-File Breakdown
+## 单文件改动说明
 
-- Order files by importance, placing trivial changes (such as typos or formatting) together on a single line at the end.
-- Use 1–4 concise bullets per file with only the labels that apply (`Added`, `Changed`, `Removed`).
-- For whole-file additions or deletions, state that the entire file was added or removed and summarize its purpose or what it contained.
-- Describe concrete behavior, interface, or structure changes, naming only functions, flags, config keys, or endpoints that appear in the diff.
+- 按重要程度排列文件，将拼写修正、格式调整等琐碎改动合并为一行放在末尾。
+- 每个文件写 1–4 条精炼要点，仅使用适用的标签（`Added`、`Changed`、`Removed`）。
+- 若为整文件新增或整文件删除，明确说明整个文件被新增或删除，并概括其用途或原有内容。
+- 具体描述行为、接口或结构上的变化，仅提及 diff 中实际出现的函数名、参数标志、配置项或接口路径。
 
-## Accuracy
+## 准确性
 
-- State only what the diff or commit messages support.
-- If a change appears implied but is not visible in the diff, say it is not shown in the diff.
-- Do not infer intent unsupported by the commits or diff; note uncertainty plainly when it matters.
+- 仅陈述 diff 或 commit 信息能够证实的内容。
+- 如果某项改动看似存在但在 diff 中不可见，明确说明「未在 diff 中体现」。
+- 不要推断 commit 或 diff 未体现的意图；遇到关键不确定处直接如实说明。
 
-## Output Format
+## 输出格式
 
-- Start with a one-line scope note and a concise `Summary` (3–5 sentences covering what the branch does and the main areas touched).
-- Include a brief `Commits` list only when multiple commits add helpful context beyond the summary; omit it for single-commit or noisy message histories.
-- Follow with `Files`, using `### path/to/file` headings and `Added` / `Changed` / `Removed` bullets, ending with any one-line trivial file rollup.
-- Keep the tone short, flat, and concrete—no praise, filler, or raw diff dumps unless requested.
+- 开头先用一行注明对比范围，紧接一段简短的 `Summary`（3–5 句话，概括该分支的整体目的及涉及的主要模块）。
+- 仅当存在多个 commit 且提交信息能提供 `Summary` 之外的有效脉络时，附上一份简短的 `Commits` 列表；单 commit 或提交信息杂乱时省略该部分。
+- 随后列出 `Files`，使用 `### path/to/file` 作为小标题，搭配 `Added` / `Changed` / `Removed` 要点列表，并在末尾用一行汇总琐碎文件。
+- 保持行文简短、平实、具体——不写客套赞美或废话，除非用户要求，否则不直接贴出原始 diff。

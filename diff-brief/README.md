@@ -4,7 +4,7 @@ Report the important changes on the current branch as a readable per-file summar
 
 ## When it applies
 
-- "What changed?" / "summarize this branch" / "summarize this diff" / "舒适 diff".
+- "What changed?" / "summarize this branch" / "summarize this diff" / "舒适 diff" / "改动简报".
 - After a commit, before a PR, or when handing work to someone else.
 - Default scope: the current branch against the mainline. A commit range, PR, or working tree works too — just say which.
 
@@ -38,7 +38,8 @@ npx skills add wurenrumian/skillcrate --skill diff-brief --global --yes
 
 ## Contents
 
-- `SKILL.md` — the report contract: scope, noise handling, per-file rules, accuracy, tone.
+- `SKILL.md` — 中文版契约（agent 实际加载的版本）：范围、噪音处理、逐文件规则、准确性、输出格式。
+- `SKILL.en.md` — English edition, same contract.
 
 ## Related
 
