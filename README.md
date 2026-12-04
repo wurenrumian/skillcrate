@@ -2,7 +2,7 @@
 
 给 coding agent 用的一组 skill，装在一个仓里。
 
-六个 skill 各自独立触发、各自可以单独安装；放在一起是因为它们之间有真实的引用关系（见下），分仓会漂移。
+七个 skill 各自独立触发、各自可以单独安装；放在一起是因为它们之间有真实的引用关系（见下），分仓会漂移。
 
 ## 装了什么
 
@@ -14,6 +14,7 @@
 | `project-memory` | 项目根 `./tmp/` 的过程记忆、实验记录、当前状态 | — |
 | `host-memory` | 主机级记忆（`~/host-memory`）、本机巡检、配置同步 | — |
 | `file-conversion-toolkit` | 本地文件格式转换的类型路由（docx / pdf / md / epub / 音视频） | — |
+| `comfortable-diff` | 把 diff / commit / PR 汇报成逐文件改动报告：做了什么、为什么、影响、风险、审阅顺序 | — |
 
 ## 关系
 
@@ -25,6 +26,7 @@ informed-decision ─ 决策记录 ──────────▶ project-mem
 geeklens ────────── 先读透源码 ───────▶ informed-decision
 host-memory ─────── 边界划分 ─────────▶ project-memory
 file-conversion-toolkit ── 独立
+comfortable-diff ── 独立
 ```
 
 `geeklens` 触发时必须加载 `calm-explain` 的讲解协议（风格唯一来源），产物按 `project-memory` 的约定落在 `./tmp/annotated/`；`informed-decision` 复用同一套讲解风格，决策记录走 project-memory。这三方接口是契约：改 `calm-explain` 的风格规则或 `project-memory` 的落盘约定，要同时改所有引用方（见 `AGENTS.md` §3）。
@@ -63,4 +65,4 @@ Copy-Item -Recurse ./calm-explain "$env:USERPROFILE\.config\opencode\skills\calm
 
 ## 不在这个仓里
 
-`concept-atlas`（`concept-atlas-dense-explain`）是独立仓：它有自己的 npm 包、Vite 构建链和测试，体积是其它六个的两个数量级，进来会把 clone 变重。
+`concept-atlas`（`concept-atlas-dense-explain`）是独立仓：它有自己的 npm 包、Vite 构建链和测试，体积是其它七个的两个数量级，进来会把 clone 变重。
