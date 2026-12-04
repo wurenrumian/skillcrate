@@ -27,6 +27,7 @@
 | 阅读版落在 `./tmp/annotated/`、`tags` front-matter、`STATE.md` 关键链接、`archive/annotated/`、`archive/LOG.md` 归档记录 | `geeklens/SKILL.md` ↔ `project-memory/SKILL.md` + `references/` |
 | 决策记录落在 `./tmp/docs/memory/`、何时记何时不记 | `informed-decision/SKILL.md` ↔ `project-memory/SKILL.md` |
 | 主机级 vs 项目级记忆的边界 | `host-memory/SKILL.md` ↔ `project-memory/SKILL.md` |
+| 术语承接、命名确认、证据三档标签（`reframe`、`sharpen` 只引用不复述）；需求成形顺序 `reframe` 定名 → `sharpen` 做深 | `calm-explain/SKILL.md` ← `reframe/SKILL.md`、`sharpen/SKILL.md`；`reframe/SKILL.md` ↔ `sharpen/SKILL.md` |
 
 改 `project-memory` 的脚本或样本库后先跑：
 
