@@ -19,9 +19,11 @@ from urllib.parse import unquote
 ORPHAN_DAYS = 30
 FOCUS_DAYS = 30
 ACTIVE_DIRS = ("docs", "experiments", "annotated")
+# 根目录的入口文件也会引用文档：它们的链接要算入链，否则只被 RULES / TASKS 引用的文档会被误报孤儿。
+ACTIVE_ROOT_FILES = ("STATE.md", "RULES.md", "TASKS.md")
 SKIP_DIRS = {"outputs", ".git", ".obsidian", "node_modules", "__pycache__"}
 # 生成文件不参与检查：否则它列出的每条链接都会变成入链，孤儿永远不会被报出来。
-EXCLUDE_FILES = {"docs/index.md", "experiments/INDEX.md", "archive/INDEX.md"}
+EXCLUDE_FILES = {"docs/index.md", "experiments/INDEX.md", "archive/LOG.md"}
 
 # 整理阈值（SKILL「整理与滚动归档」）：目录条目数、journal 活跃月份。
 TIDY_SOFT = 16
@@ -276,7 +278,7 @@ def scan(root: str, use_cache: bool = True):
 
     for p, rp, st in walk_md(root):
         top = rp.split("/", 1)[0] if "/" in rp else rp
-        active = rp == "STATE.md" or top in ACTIVE_DIRS
+        active = rp in ACTIVE_ROOT_FILES or top in ACTIVE_DIRS
 
         ent = cache.get(rp)
         if (

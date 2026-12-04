@@ -311,7 +311,7 @@ Pele 只吃 Mermaid 语法，覆盖 12.1 子集，不识别 `%%{init}%%` / `them
 2. **记录**：完成一轮后向当天 `./tmp/journal/YYYY-MM-DD.md` 追加一行，记录焦点、产出物与来源 commit（仅追加，不回溯整理）。
 3. **挂接**：收尾时将入口挂入 `./tmp/STATE.md` 的「关键链接」（或「进行中」）；`STATE.md` 采用覆盖更新，不堆砌过程记录，过程留在 `journal/`。
 4. **校验**：按 `project-memory` 说明运行 `check-memory.py` 检查断链与歧义（`annotated/` 为活跃目录，其中链接会被校验）；运行 `find-memory.py --tag <主 tag>` 确认可被检索到。脚本在其 `assets/` 目录中运行，不复制到项目中。
-5. **退役**：当被新阅读版取代，或对应源码已删改至无法对照时，将整份内容移动至 `archive/annotated/<focus-slug>/`（单文件则移动该文件），正文保留一条“被 `[[…]]` 取代”的说明，并在 `archive/INDEX.md` 追加一行（日期 / 原路径 / 去向 / 原因或取代者）。**采用移动而非删除**。
+5. **退役**：当被新阅读版取代，或对应源码已删改至无法对照时，将整份内容移动至 `archive/annotated/<focus-slug>/`（单文件则移动该文件），正文保留一条“被 `[[…]]` 取代”的说明，并在 `archive/LOG.md` 追加一行（日期 / 原路径 / 去向 / 原因或取代者）。**采用移动而非删除**。
 6. **升级结论**：将结论纳入项目 `docs/` 前**先征求用户确认**，并按 `project-memory` 的 `references/migration.md` 重写，不直接搬运。
 
 **降级路径**：目标项目未启用 `project-memory` 时，存放在 `./annotated/`，沿用相同的 `tags` 与链接约定，并通过 `./annotated/CHANGELOG.md` 按“一行一条”记录变更（日期 / 变更内容 / 来源 commit）。一旦启用 `project-memory`，目录、门槛与归档规则即以 `project-memory` 为准，本 skill 不再重复规范。

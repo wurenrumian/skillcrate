@@ -48,7 +48,7 @@ GitLab 用 `glab mr list --merged-after=<date>` 同构替换，规则一致。
 git symbolic-ref --short refs/remotes/origin/HEAD   # → origin/main 或 origin/master
 ```
 
-- `cursor.json` 是 `./tmp/` 里仅有的两处覆盖写之一（另一处是生成的 `docs/index.md`）。它是指针，不是历史；覆盖它不违反"产物不覆盖"。覆盖用「写临时文件再 rename / 移动替换」，别原地改写——半截 JSON 会让下次同步解析挂掉（同 §6.8）。
+- `cursor.json` 是 `./tmp/` 里唯一常驻的覆盖写指针；`docs/index.md` 若按需生成也只是可删的派生物。它是指针，不是历史；覆盖它不违反"产物不覆盖"。覆盖用「写临时文件再 rename / 移动替换」，别原地改写——半截 JSON 会让下次同步解析挂掉（同 §6.8）。
 
 ---
 

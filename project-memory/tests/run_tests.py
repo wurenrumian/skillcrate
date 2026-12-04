@@ -113,6 +113,16 @@ def main():
         lines = r.stdout.splitlines()
         check("find --orphans 包含 forgotten-idea", any("forgotten-idea" in x for x in lines), r.stdout)
         check("find --orphans 不包含被引用的 old-roadmap", not any("old-roadmap" in x for x in lines), r.stdout)
+        check(
+            "find --orphans 不包含只被 TASKS 引用的文档",
+            not any("task-linked" in x for x in lines),
+            r.stdout,
+        )
+        check(
+            "find --orphans 不包含只被 RULES 引用的文档",
+            not any("outputs-immutable" in x for x in lines),
+            r.stdout,
+        )
 
         r = run(CHECK, vault, "--json")
         try:

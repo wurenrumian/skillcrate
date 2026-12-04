@@ -1,6 +1,6 @@
 # check-memory 工具集测试
 
-`assets/` 下四个入口脚本（`check-memory.py`、`find-memory.py`、`index-memory.py`、`index-experiments.py`）的回归测试与样本库；共享逻辑在 `assets/memory_lib.py`。
+`assets/` 下四个脚本（`check-memory.py`、`find-memory.py`、`index-memory.py`、`index-experiments.py`）的回归测试与样本库；共享逻辑在 `assets/memory_lib.py`。
 
 ## 怎么跑
 
@@ -21,11 +21,13 @@ python tests/bench.py --docs 10000   # 大规模
 
 ## 样本库 `tests/tmp/`
 
-它是一个最小可用的 `./tmp/` 记忆：`STATE.md` + `docs/` + `experiments/` + `journal/`。
+它是一个最小可用的 `./tmp/` 记忆：`STATE.md`、`RULES.md`、`TASKS.md` + `docs/` + `experiments/` + `journal/`。
 
 | 文件 | 验证什么 |
 |---|---|
 | `STATE.md` | 热链接算入链 |
+| `RULES.md` | 规则清单是活引用来源，链接算入链 |
+| `TASKS.md` | 任务清单是活引用来源，链接算入链；任务格式不影响检查 |
 | `docs/memory/cache-shard.md` | 正常 wiki 链接（路径 / 别名 / 标题锚点）、断链、代码块里的 `[[...]]` 不算链接 |
 | `docs/memory/link-forms.md` | 带锚点的 Markdown 链接、从项目根写（`./tmp/…`）的 Markdown / wiki 链接、指向目录的链接、大小写不一致的 wiki 链接都算有效 |
 | `docs/research/bom-tags.md` | 带 BOM 的文件（Windows 编辑器常见）front-matter 仍能解析 |
@@ -35,9 +37,11 @@ python tests/bench.py --docs 10000   # 大规模
 | `docs/plans/link-check.md` | 裸 basename 歧义、带路径链接、md 相对链接 |
 | `docs/plans/old-roadmap.md` | 被引用的旧文档不是孤儿（对照） |
 | `docs/research/forgotten-idea.md` | 孤儿：入链 0 + mtime 40 天前 |
+| `docs/plans/task-linked.md` | 只被 `TASKS.md` 引用，验证不算孤儿 |
+| `docs/memory/outputs-immutable.md` | 只被 `RULES.md` 引用，验证不算孤儿 |
 | `experiments/EXP-000*/README.md` | 实验目录 README 重名不算问题（按路径寻址）；实验索引的状态 / 问题 / 结论来源 |
 | `archive/EXP-0003-legacy/` | 归档实验在索引里标 `archived` |
-| `archive/INDEX.md` | 追加式归档索引，不参与检查 |
+| `archive/LOG.md` | 追加式归档日志，不参与检查 |
 | `journal/2026-11-01.md` | journal 里的链接不计入入链，也不报断链（只追加、修不了） |
 
 ## 断言

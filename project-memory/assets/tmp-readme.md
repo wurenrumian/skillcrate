@@ -12,12 +12,13 @@
 
 1. `STATE.md` — 当前状态与下一步
 2. `RULES.md` — 本机 agent 的行动约束（存在才读；团队规则仍看仓根 `AGENTS.md`）
-3. `docs/index.md` — 全量索引 + 近期活跃的 tag（生成文件，不手改）；找具体文档从这里进
-4. `experiments/INDEX.md` — 实验状态 / 问题 / 结论（生成文件）；找实验从这里进
-5. `archive/INDEX.md` — 退役内容与原因（追加式）
-6. `journal/` — 最近的原始记录
-7. `remote/` — 上次同步拉到的远程变化（同步过才有）
-8. 其余按需：`experiments/*/README.md`、`docs/`、多 agent 时的 `agents/BOARD.md`
+3. `TASKS.md` — 还有哪些事没做：进行中 / 待办 / 最近完成（存在才读）
+4. `journal/` — 最近的原始记录
+5. `remote/` — 上次同步拉到的远程变化（同步过才有）
+6. 找文档：直接看 `docs/`，或用 `find-memory.py --tag`；目录多到看不清时再生成 `docs/index.md`
+7. 找实验：直接看 `experiments/`；多到看不清时再生成 `experiments/INDEX.md`
+8. `archive/LOG.md` — 退役内容与原因（追加式）
+9. 其余按需：`experiments/*/README.md`、`docs/`、多 agent 时的 `agents/BOARD.md`
 
 ## 目录
 
@@ -25,21 +26,21 @@
 |---|---|---|
 | `STATE.md` | 现状 / 进行中 / 下一步 / 待决 / 关键链接 | 否 |
 | `RULES.md` | 本机硬性规则：ID / 强度 / 指令 / 依据；正文唯一处 | 否 |
+| `TASKS.md` | 未完成任务：进行中 / 待办 / 最近完成（有任务才建） | 否 |
 | `.memory-cache.json` | 检查工具的增量缓存（可随时删） | **可以** |
-| `docs/index.md` | 全量索引 + 正在关注（工具生成，会覆盖） | 否 |
-| `docs/{memory,research,plans}/` | 沉淀后的稳定内容 | 否 |
+| `docs/{memory,research,plans}/` | 沉淀后的稳定内容；不预建 README / 索引 | 否 |
 | `journal/` | 追加式时间线 | 否 |
 | `remote/` | 远程仓库增量：水位 `cursor.json` + 每次同步的摘要 | 否（`cursor.json` 会被覆盖） |
-| `experiments/` | 实验的定义与结论（不含产物） | 否 |
-| `experiments/INDEX.md` | 生成的实验索引（状态 / 问题 / 结论） | 否（会覆盖） |
+| `experiments/` | 实验的定义与结论（不含产物）；每个实验一个 README | 否 |
 | `outputs/` | 程序产物（内部结构自定）；单个过期实验的产物可删，整目录不批量清 | 部分 |
 | `annotated/` | 代码讲解与带注释的源码片段 | 否 |
 | `agents/` | 多 agent 协作：BOARD.md 任务板 + 各 agent 子目录 | 否 |
 | `scripts/` | 实验 / 分析脚本（检查工具不在这里，直接从 skill 的 `assets/` 跑） | 否 |
 | `scratch/` | 草稿、一次性文件 | **可以** |
-| `archive/` | 退役内容：`INDEX.md` + `journal/YYYY-MM/`、`remote/YYYY-MM/`、`docs/`、`annotated/`、`EXP-XXXX-slug/` | 否 |
+| `archive/` | 退役内容：`LOG.md` + `journal/YYYY-MM/`、`remote/YYYY-MM/`、`docs/`、`annotated/`、`tasks/YYYY-MM.md`、`EXP-XXXX-slug/` | 否 |
 
 > 目录按需创建：还没出现的目录只是还没用到。
+> `docs/index.md`、`experiments/INDEX.md` 不是目录标配，只在目录多到看不清时按需生成；生成物可随时删。
 
 ## 文档约定
 
@@ -47,7 +48,7 @@
 - `tags` 只写 front-matter，1~3 个，小写 kebab-case，**第一个是主 tag**；没有 tag 就不写 front-matter。
 - 引用写成 Markdown 链接、路径 `./tmp/` 开头（如 `[延迟笔记](./tmp/docs/research/latency-notes.md)`；文件相对写法也认；带 `#标题` 锚点、指向目录都行），不写裸 ID；文末可放一节「引用」集中列出。
 - `docs/` 内文档文件名不得重复；实验等按目录路径引用的文件可以重名。裸 basename 链接命中多个文件时，检查工具会报歧义。
-- `docs/index.md`、`experiments/INDEX.md` 是生成物，不手改；`archive/INDEX.md` 只追加。
+- `docs/index.md`、`experiments/INDEX.md` 是按需生成的派生物，不手改、可随时删；`archive/LOG.md` 只追加。
 - `.memory-cache.json` 是增量缓存，可随时删；`--no-cache` 强制全量解析。
 
 ## 项目规则
@@ -58,6 +59,14 @@
 - 祈使句搬进 `RULES.md`，理由留在 `docs/memory/`；这是移动，不是复制。搬空的文档移进 `archive/`。
 - 每条必须有依据；没有依据的先记 `journal/`。规则冲突时问用户。
 - 团队规则先问用户，再毕业进仓根 `AGENTS.md`；不要两边同时保留生效正文。
+
+## 任务
+
+- `TASKS.md` 管任务：`进行中` / `待办` / `已完成（最近 60 天）`。
+- 一条一行：`- [ ] **T-0001** [P1] 标题 · 归属 EXP-0003 · 见 [设计](./tmp/docs/plans/x.md)`。
+- ID 四位零填充、递增、**永不复用**；完成任务勾 `[x]` 并补 `完成 YYYY-MM-DD` 与结果链接。
+- 现在什么样看 `STATE.md`，发生过什么看 `journal/`；`TASKS.md` 不重复这两者，`STATE.md` 的进行中 / 下一步只引用 `T-xxxx`，没有任务就留空。
+- 完成超过 60 天的任务滚到 `archive/tasks/YYYY-MM.md`；多 agent 时只往 `agents/BOARD.md` 认领，收尾再统一对账。
 
 ## 检查与索引
 
@@ -70,9 +79,11 @@ python "<skill>/assets/check-memory.py" --limit 0     # 列表不截断（默认
 python "<skill>/assets/find-memory.py" --tag storage  # 按 tag 找文件路径（可重复，多个为 AND）
 python "<skill>/assets/find-memory.py" --untagged     # 没有 tag 的文档
 python "<skill>/assets/find-memory.py" --orphans      # 孤儿清单
-python "<skill>/assets/index-memory.py"               # 重新生成 docs/index.md
-python "<skill>/assets/index-experiments.py"          # 重新生成 experiments/INDEX.md
+python "<skill>/assets/index-memory.py"               # 按需生成 docs/index.md
+python "<skill>/assets/index-experiments.py"          # 按需生成 experiments/INDEX.md
 ```
+
+最后两个是**按需**的：目录少时直接看，不生成也能正常工作；生成物可随时删。
 
 在项目根执行时不用传 `--root`（脚本会从当前目录往上找带 `STATE.md` / `docs/` 的 `./tmp/`）；在子目录里跑或要指到别处，加 `--root <项目根>/tmp`。
 
@@ -90,10 +101,11 @@ python "<skill>/assets/index-experiments.py"          # 重新生成 experiments
 ## 约定
 
 - 结果不可变：每次运行独立目录，不覆盖历史。
+- 任务与状态分开：`TASKS.md` 管任务清单（未完成 + 最近完成），`STATE.md` 管现在的样子，`journal/` 管发生过什么；同一件事只在一处保留完整描述。
 - 只追加 journal，不回头整理；值得长期查阅的知识才写 `docs/`（不要求完全定论）。
-- `remote/cursor.json` 与生成的 `docs/index.md` 是仅有的两处**指针 / 派生索引**覆盖写：前者是同步水位，后者是派生索引。远程带来的变化只当作原料，结论仍写回本地 `STATE.md` / `docs/`。
+- `remote/cursor.json` 是唯一常驻的覆盖写指针（同步水位）；`docs/index.md` 若按需生成也只是可删的派生索引。远程带来的变化只当作原料，结论仍写回本地 `STATE.md` / `docs/`。
 - 多 agent 并行时启用 `agents/`：任务上 `BOARD.md` 认领，进展写各自 `agents/<agent-id>/`，全局 `STATE.md` 只在收尾时更新。
-- 整理是**提示制**：任一可读目录 ≥16 条、`journal/` 活跃月份 >2 时提示（`check-memory.py` 的「整理」小节会直接给数）；旧整月滚到 `archive/`，退役文档移 `archive/docs/`——移动，不删。
-- 每次归档在 `archive/INDEX.md` 追加一行：日期 / 原路径 / 去向 / 原因或取代者。
+- 整理是**提示制**：任一可读目录 ≥16 条、`journal/` 活跃月份 >2 时提示（`check-memory.py` 的「整理」小节会直接给数）；旧整月滚到 `archive/`，退役文档移 `archive/docs/`，完成超过 60 天的任务移 `archive/tasks/`——移动，不删。
+- 每次归档在 `archive/LOG.md` 追加一行：日期 / 原路径 / 去向 / 原因或取代者。
 - 可以把本目录直接当作 Obsidian vault 打开（vault 根 = `./tmp/`）。
 - 详细规则见本机安装的 project-memory skill（如 `~/.config/opencode/skills/project-memory/`）；没装它的人以本文件的约定为准。
