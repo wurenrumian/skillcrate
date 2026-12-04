@@ -1,164 +1,76 @@
 ---
 name: comfortable-diff
-description: Report a diff, commit range, or PR as a comfortable per-file change summary: what changed, why, behavior impact, risk, and review order. Use when the user asks what changed, wants a diff or PR summarized, or needs a handoff report; never dump the raw diff by default.
+description: Report the important changes on the current branch as a readable per-file summary: what each file added and changed, plus a short overall report. Use when the user asks what changed, wants a branch, commit range, or diff summarized, or needs a quick change report.
 ---
 
 # Comfortable Diff
 
-A comfortable diff is a **change report**, not a diff dump. It answers five questions:
+A comfortable diff is a short change report for humans. Default job: show what the current branch changed relative to the mainline, one file at a time — what was added, what was changed — then a brief summary.
 
-1. What changed?
-2. Why did it change?
-3. What behavior moved?
-4. What could break?
-5. In what order should a reviewer read it?
+Do not produce risk scores, evidence-label systems, review orders, or audit checklists unless the user asks.
 
-## When to use
+## Scope
 
-- The user asks "what changed?", "summarize this diff", "review my changes", "write a change report", or "舒适 diff".
-- After a commit, before opening a PR, or when handing work to another person or agent.
-- The scope is the working tree, staged changes, a commit or range, a PR/MR, or a patch file.
+Default: the current branch against the mainline.
 
-## Core principles
+- Find the base: `git merge-base HEAD main` (or `master`, `origin/main`).
+- List commits: `git log --oneline <base>..HEAD`.
+- List files: `git diff --stat <base>..HEAD`, then read the per-file diff.
+- If the user names a range, PR, staged changes, or the working tree, use that instead.
+- State the scope in one line at the top of the report.
 
-1. **Scope first.** Pin the base and head before reading any hunk.
-2. **Intent over lines.** Group files by what they are trying to do, not by path.
-3. **One change, one row.** The change map is the spine; per-file notes hang off it.
-4. **Risk is a first-class column.** A "refactor" that changes behavior is not low risk.
-5. **Facts, then inference.** Mark what the diff shows, what you read around it, and what you are guessing.
-6. **Comfortable by default.** Short sections, no raw hunks unless asked; deep mode is opt-in.
+## Read in this order
 
-## Workflow
+1. **Commits** — messages give the intent and the natural grouping.
+2. **Stat** — which files matter, which are noise.
+3. **Per-file diff** — only for the files that matter; open surrounding code only when a hunk is unclear.
 
-### 1. Pin the scope
+## Skip the noise
 
-- Working tree: `git status --short`, `git diff --stat`, `git diff --name-status`.
-- Staged: `git diff --cached --stat`, `git diff --cached --name-status`.
-- Commit or range: `git log --oneline <base>..<head>`, `git diff --stat <base>..<head>`.
-- PR/MR: `gh pr view`, `gh pr diff --name-only`; use `glab` on GitLab.
-- Patch file: read the file; do not assume it applies.
+Lockfiles, generated code, build output, vendored dependencies, binaries, and snapshots get one line (or one row) at most. Never describe them line by line.
 
-If the scope is ambiguous, ask one short question or state the assumption at the top of the report.
+Large diff: describe the shape of the change and the few important hunks. Do not try to cover every line.
 
-### 2. Collect facts
-
-- Read the stat first, then the per-file diff.
-- For behavior changes, read the surrounding function, type, or config — not just the hunk.
-- Check tests, migrations, generated files, lockfiles, and dependency changes.
-- Run the narrowest relevant test when the change is code and tests are available; otherwise say **not run**.
-
-### 3. Build the change map
-
-Group by intent, for example: feature, fix, refactor, tests, docs, config/build, data/migration, generated/vendor.
-
-For each group, record: files, one-line intent, risk. This map is also the suggested review order; do not sort it alphabetically.
-
-### 4. Write per-file notes
-
-For each file that matters:
-
-- **What:** 1–3 sentences on the change.
-- **Why:** the problem, request, or constraint behind it.
-- **Impact:** behavior, API, data, config, or performance.
-- **Risk:** low / medium / high, plus the reason.
-- **Review:** the one line, function, or hunk to check first.
-
-Skip generated, binary, and lock files with a single note. Do not give every file the same amount of space.
-
-### 5. Write the report
-
-Lead with the one-paragraph summary, then the change map, then per-file notes. End with verification, open questions, and the review order.
-
-## Report template
+## Report shape
 
 ```markdown
-# Change report: <scope>
+## Summary
 
-## In one paragraph
+<3–5 sentences: what the branch does and the main areas touched.>
 
-<What changed, why, and the main risk in 3–5 sentences.>
+## Commits
 
-## Change map
+- `abc1234` message
+- `def5678` message
 
-| Area | Files | What changed | Risk |
-|---|---|---|---|
-| ... | ... | ... | ... |
-
-## Per file
+## Files
 
 ### `path/to/file`
 
-- **What:** ...
-- **Why:** ...
-- **Impact:** ...
-- **Risk:** low / medium / high — ...
-- **Review:** ...
+- **Added:** ...
+- **Changed:** ...
+- **Removed:** ...
 
-## Verification
-
-- Ran: ...
-- Not run: ...
-
-## Open questions
-
-- ...
-
-## Suggested review order
-
-1. ...
+...
 ```
 
-## Quick mode
+`Commits` is optional — include it when there are several distinct commits and the messages carry useful intent.
 
-When the user asks for a brief report, compress to:
+## Per-file rules
 
-- **Scope:** one line (`base..head`, working tree, or PR).
-- **Summary:** 3–5 bullets, one per change area.
-- **Risk:** one line for the highest-risk change.
-- **Next:** one line on what to review or run.
+- 1–4 bullets; include only the labels that apply: Added / Changed / Removed.
+- Say the behavior or structure change concretely: "adds retry with backoff to the upload path", not "improves logic".
+- Name functions, flags, config keys, and endpoints that actually appear in the diff.
+- Order files by importance, not alphabetically.
+- Fold trivial files (typos, formatting) into one line at the end.
 
-Skip per-file notes unless a file is high risk.
+## Accuracy
 
-## Risk checklist
-
-- **Behavior:** same input, different output?
-- **Contract:** API, CLI, config, file format, or error shape changed?
-- **Data:** migration, backfill, schema, ordering, idempotency?
-- **Concurrency:** locking, memory ordering, retries, timeouts?
-- **Failure:** error handling, rollback, partial writes?
-- **Performance:** hot path, allocations, extra I/O, N+1?
-- **Security:** permissions, secrets, input validation?
-- **Tests/docs:** coverage, examples, migration notes?
-
-## Evidence labels
-
-- `[diff]` — directly visible in the diff.
-- `[context]` — read from surrounding code, tests, config, or history.
-- `[inference]` — reasoned, not verified.
-- `[not run]` — not executed.
-
-Do not present inference as fact.
+- Only state what the diff or commit message supports.
+- If something looks changed but is not visible in the diff, say "not shown in the diff".
+- Do not infer intent the commits do not support; ask when it matters.
+- Do not claim tests were run unless they were.
 
 ## Tone
 
-- Short sentences; one idea per bullet.
-- Use file paths as anchors and line numbers for the hot spot.
-- Prefer 3–6 bullets per file; move detail to deep mode.
-- No praise, no filler, no raw diff unless the user asks.
-
-## Deep mode
-
-Only when asked:
-
-- Per-hunk notes for the 2–3 riskiest files.
-- A before/after behavior example.
-- A test-gap list.
-- A rollback plan.
-
-## Don't
-
-- Dump the raw diff or list every file alphabetically.
-- Call a behavior change a refactor.
-- Hide a high-risk change in a long list.
-- Claim tests pass without running them.
-- Invent intent; mark it as inference or ask.
+Short, flat, concrete. No praise, no filler, no raw diff unless the user asks for it.

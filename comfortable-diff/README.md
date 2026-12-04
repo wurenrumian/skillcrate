@@ -1,24 +1,22 @@
 # comfortable-diff
 
-Turn a diff into a readable change report: per-file intent, behavior impact, risk, and review order. It is a summary, not a diff dump.
+Report the important changes on the current branch as a readable per-file summary: what each file added and changed, plus a short overall report. No risk scores, no evidence-label system, no audit checklist.
 
 ## When it applies
 
-- "What changed?" / "summarize this diff" / "review my changes" / "write a change report" / "舒适 diff".
-- After a commit, before a PR, or when handing work to another person or agent.
-- Working tree, staged changes, a commit or range, a PR/MR, or a patch file.
+- "What changed?" / "summarize this branch" / "summarize this diff" / "舒适 diff".
+- After a commit, before a PR, or when handing work to someone else.
+- Default scope: the current branch against the mainline. A commit range, PR, or working tree works too — just say which.
 
 ## How it works
 
-1. **Pin the scope.** Base and head first: working tree, staged, commit range, PR, or patch.
-2. **Collect facts.** Stat, per-file diff, surrounding code, tests, config, migrations.
-3. **Build the change map.** Group by intent, not by path; risk is a column, not an afterthought.
-4. **Write per-file notes.** What / Why / Impact / Risk / Review, short enough to scan.
-5. **Report.** One-paragraph summary → change map → per-file notes → verification → open questions → review order.
+1. **Scope.** Find the merge base with the mainline, then list commits and changed files.
+2. **Read.** Commits first for intent, then the stat for shape, then only the diffs that matter.
+3. **Skip noise.** Lockfiles, generated files, and binaries get one line at most.
+4. **Per file.** A few bullets: **Added**, **Changed**, and **Removed** when something was deleted. Concrete behavior, real names from the diff.
+5. **Summary.** 3–5 sentences on what the branch does and which areas it touches.
 
-The report uses four evidence labels: `[diff]`, `[context]`, `[inference]`, `[not run]`.
-
-For a brief report, it compresses to scope + 3–5 summary bullets + the highest risk + the next review step; per-file notes are skipped unless a file is high risk.
+The report is: summary → optional commit list → per-file notes. Files are ordered by importance, not alphabetically.
 
 ## Install
 
@@ -40,7 +38,7 @@ npx skills add wurenrumian/skillcrate --skill comfortable-diff --global --yes
 
 ## Contents
 
-- `SKILL.md` — the report contract: scope, change map, per-file notes, risk checklist, evidence labels, deep mode.
+- `SKILL.md` — the report contract: scope, noise handling, per-file rules, accuracy, tone.
 
 ## Related
 

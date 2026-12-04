@@ -14,7 +14,7 @@
 | `project-memory` | 项目根 `./tmp/` 的过程记忆、实验记录、当前状态 | — |
 | `host-memory` | 主机级记忆（`~/host-memory`）、本机巡检、配置同步 | — |
 | `file-conversion-toolkit` | 本地文件格式转换的类型路由（docx / pdf / md / epub / 音视频） | — |
-| `comfortable-diff` | 把 diff / commit / PR 汇报成逐文件改动报告：做了什么、为什么、影响、风险、审阅顺序 | — |
+| `comfortable-diff` | 当前分支的改动汇报：按文件列出新增了什么、改了什么，再给一段简要总结 | — |
 
 ## 关系
 
