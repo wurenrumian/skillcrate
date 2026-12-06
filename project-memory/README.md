@@ -15,9 +15,9 @@
 ## 核心规则
 
 1. **`./tmp/` 只放过程，项目 `./docs/` 只放结论。** 探索中的、失败的、临时的内容进 `./tmp/`；稳定且对项目有价值的才"毕业"到 `./docs/`。
-2. **实验定义与运行产物分开。** 定义在 `experiments/`（小、稳定、人读），产物在 `outputs/`（多、只增、程序写）。
+2. **实验定义、提炼结果与原始产物分开。** 定义与结论在 `experiments/`（小、稳定、人读，提炼后的聚合结果直接放实验目录），原始运行产物在 `outputs/`（多、只增、程序写）。
 3. **捕获便宜，沉淀才排版。** 日常只往 `journal/` 追加一行或往 `TASKS.md` 记一条；值得长期查阅的知识才写 `docs/`（不要求完全定论）。
-4. **产物不覆盖**，也别写进 `experiments/`。
+4. **原始产物不覆盖**，也不写进 `experiments/`；提炼后的聚合结果直接放实验目录，重算写新文件。
 5. **一个必读入口 + 两个按需入口，索引按需。** 了解现状读 `./tmp/STATE.md`；行动前读 `./tmp/RULES.md`（有规则才存在）；找未完成的事看 `./tmp/TASKS.md`（有任务才存在）；找文档用 `find-memory.py --tag` 或直接看 `./tmp/docs/`，需要全量目录时才生成 `docs/index.md`。
 6. **删除是最后手段，移动是常态。** 完成 / 废弃的东西默认移进 `archive/`；`scratch/` 可随时删；只有范围具体、依据清楚的程序产物或明确无保留价值的文件才真删。
 7. **初始化是惰性的。** 只读不建；第一次**写入**时才落最小集合（`.gitignore` 规则、`README.md`、`STATE.md`）；`RULES.md`、`TASKS.md` 等第一条规则 / 任务出现时才建。检查工具不复制进项目，直接跑 skill 的 `assets/`。
@@ -75,7 +75,8 @@
 - **毕业 / 接管既有 tmp / 旧版 front-matter 迁移**见 `references/migration.md`。
 - **远程增量同步**（`remote/` 的 cursor 字段、`git` / `gh` 命令、摘要模板、坑）见 `references/remote-sync.md`。
 - `docs/` 的门槛：进 `docs/` 要同时满足 ① 时间脱钩（不知道上下文也读得懂）、② 有人会来查。拿不准就先留 `journal/`。
-- 链接优先用 Markdown 相对链接（wiki 形式也认）；结论指向 `outputs/` 里的实际路径，而不是复制粘贴数字。
+- 链接优先用 Markdown 相对链接（wiki 形式也认）；结论指向 `outputs/` 里的实际路径，关键数字带链接，不复制整表。
+- **聚合统计分两档**：原始运行产物（单次 metrics / 日志 / 检查点）留 `outputs/<run>/`；被结论引用、人工核对过、体量小的汇总表 / 指标文件直接放实验目录（能由 `outputs/` + 脚本重建），README「结果」给结论与链接；跨实验对比写 `docs/research/`；不另开 `results/` 子目录，顶层也不建 `exp/`、`out/` 等别名。
 
 ## 维护与同步
 
@@ -84,6 +85,7 @@
 | 改什么 | 同步到 |
 |---|---|
 | 目录结构 | `SKILL.md` 目录树 ↔ `assets/tmp-readme.md` 目录表 |
+| 实验 / 产物 / 聚合统计的边界 | `SKILL.md` ↔ `README.md` ↔ `assets/tmp-readme.md` |
 | 项目规则（正文唯一处 / 依据 / 毕业） | `SKILL.md` ↔ `README.md` ↔ `assets/tmp-readme.md` |
 | 任务（ID / 条目格式 / 日常循环 / 归档） | `SKILL.md` ↔ `README.md` ↔ `assets/tmp-readme.md` ↔ `tests/tmp/TASKS.md` |
 | 文档约定（tag / 链接 / 索引 / 检查 / 整理） | `SKILL.md` ↔ `README.md` ↔ `assets/tmp-readme.md` |

@@ -31,8 +31,8 @@
 | `docs/{memory,research,plans}/` | 沉淀后的稳定内容；不预建 README / 索引 | 否 |
 | `journal/` | 追加式时间线 | 否 |
 | `remote/` | 远程仓库增量：水位 `cursor.json` + 每次同步的摘要 | 否（`cursor.json` 会被覆盖） |
-| `experiments/` | 实验的定义与结论（不含产物）；每个实验一个 README | 否 |
-| `outputs/` | 程序产物（内部结构自定）；单个过期实验的产物可删，整目录不批量清 | 部分 |
+| `experiments/` | 实验的定义与结论；提炼后的聚合结果直接放实验目录，「结果」只留结论与链接 | 否 |
+| `outputs/` | 原始运行产物（单次 run 一个目录，内部结构自定）；单个过期实验的产物可删，整目录不批量清 | 部分 |
 | `annotated/` | 代码讲解与带注释的源码片段 | 否 |
 | `agents/` | 多 agent 协作：BOARD.md 任务板 + 各 agent 子目录 | 否 |
 | `scripts/` | 实验 / 分析脚本（检查工具不在这里，直接从 skill 的 `assets/` 跑） | 否 |
@@ -95,6 +95,7 @@ python "<skill>/assets/index-experiments.py"          # 按需生成 experiments
 ## 脚本输出约定
 
 - 程序产物统一写 `outputs/`，内部结构由程序决定，不设约定。
+- **聚合统计分两档**：原始运行产物（单次 metrics / 日志 / 检查点）留 `outputs/<run>/`；被结论引用、人工核对过、体量小的汇总表 / 指标文件直接放实验目录（能由 `outputs/` + 脚本重建），`README.md`「结果」给结论性数字与链接，不维护第二份明细表；跨实验对比写 `docs/research/`；不另开 `results/` 子目录。
 - 跑完把产物位置记在一处：有归属实验记实验 `README.md`「运行记录」，没归属记当天 `journal/`。
 - 单个过期实验的产物可以删或移 `archive/`（在运行记录里留一行）；但整目录不要用 `git clean`、清理脚本或手工批量删除——只此一个例外，其余顶层内容（除 `scratch/`）不可批量删。
 
