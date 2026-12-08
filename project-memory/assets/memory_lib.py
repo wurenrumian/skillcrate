@@ -25,7 +25,7 @@ SKIP_DIRS = {"outputs", ".git", ".obsidian", "node_modules", "__pycache__"}
 # 生成文件不参与检查：否则它列出的每条链接都会变成入链，孤儿永远不会被报出来。
 EXCLUDE_FILES = {"docs/index.md", "experiments/INDEX.md", "archive/LOG.md"}
 
-# 整理阈值（SKILL「整理与滚动归档」）：目录条目数、journal 活跃月份。
+# 整理阈值（SKILL「检查工具与滚动整理」）：目录条目数、journal 活跃月份。
 TIDY_SOFT = 16
 TIDY_HARD = 20
 TIDY_JOURNAL_MONTHS = 2

@@ -101,7 +101,7 @@ def report(a, limit: int = 40) -> str:
         add(f"    … 其余 {len(hot) - limit} 个目录")
     add(f"    journal 活跃月份 {len(months)}（阈值 >{TIDY_JOURNAL_MONTHS}）")
     if hot or len(months) > TIDY_JOURNAL_MONTHS:
-        add("    → 建议整理一轮（流程见 SKILL「整理与滚动归档」）")
+        add("    → 建议整理一轮（流程见 SKILL「检查工具与滚动整理」）")
     else:
         largest = rows[0] if rows else ("—", 0)
         add(f"    → 未触发（最大 {largest[0]} {largest[1]} 项）")

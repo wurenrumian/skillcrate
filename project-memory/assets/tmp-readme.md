@@ -24,7 +24,7 @@
 
 | 目录 | 用途 | 可删？ |
 |---|---|---|
-| `STATE.md` | 现状 / 进行中 / 下一步 / 待决 / 关键链接 | 否 |
+| `STATE.md` | 现状 / 进行中 / 下一步 / 待决 / 关键链接 / 已毕业 | 否 |
 | `RULES.md` | 本机硬性规则：ID / 强度 / 指令 / 依据；正文唯一处 | 否 |
 | `TASKS.md` | 未完成任务：进行中 / 待办 / 最近完成（有任务才建） | 否 |
 | `.memory-cache.json` | 检查工具的增量缓存（可随时删） | **可以** |
@@ -35,7 +35,7 @@
 | `outputs/` | 原始运行产物（单次 run 一个目录，内部结构自定）；单个过期实验的产物可删，整目录不批量清 | 部分 |
 | `annotated/` | 代码讲解与带注释的源码片段 | 否 |
 | `agents/` | 多 agent 协作：BOARD.md 任务板 + 各 agent 子目录 | 否 |
-| `scripts/` | 实验 / 分析脚本（检查工具不在这里，直接从 skill 的 `assets/` 跑） | 否 |
+| `scripts/` | 跨实验复用的项目脚本（单实验脚本放各自实验目录 `scripts/`；检查工具不在这里，直接从 skill 的 `assets/` 跑） | 否 |
 | `scratch/` | 草稿、一次性文件 | **可以** |
 | `archive/` | 退役内容：`LOG.md` + `journal/YYYY-MM/`、`remote/YYYY-MM/`、`docs/`、`annotated/`、`tasks/YYYY-MM.md`、`EXP-XXXX-slug/` | 否 |
 
@@ -106,7 +106,7 @@ python "<skill>/assets/index-experiments.py"          # 按需生成 experiments
 - 只追加 journal，不回头整理；值得长期查阅的知识才写 `docs/`（不要求完全定论）。
 - `remote/cursor.json` 是唯一常驻的覆盖写指针（同步水位）；`docs/index.md` 若按需生成也只是可删的派生索引。远程带来的变化只当作原料，结论仍写回本地 `STATE.md` / `docs/`。
 - 多 agent 并行时启用 `agents/`：任务上 `BOARD.md` 认领，进展写各自 `agents/<agent-id>/`，全局 `STATE.md` 只在收尾时更新。
-- 整理是**提示制**：任一可读目录 ≥16 条、`journal/` 活跃月份 >2 时提示（`check-memory.py` 的「整理」小节会直接给数）；旧整月滚到 `archive/`，退役文档移 `archive/docs/`，完成超过 60 天的任务移 `archive/tasks/`——移动，不删。
+- 整理是**提示制**：`docs/{memory,research,plans}/`、`experiments/`、`annotated/`、`scripts/`、`archive/` 子目录任一 ≥16 条（软）/ ≥20 条（硬），或 `journal/` 活跃月份 >2 时提示（`check-memory.py` 的「整理」小节会直接给数）；旧整月滚到 `archive/`，退役文档移 `archive/docs/`，完成超过 60 天的任务移 `archive/tasks/`——移动，不删。
 - 每次归档在 `archive/LOG.md` 追加一行：日期 / 原路径 / 去向 / 原因或取代者。
 - 可以把本目录直接当作 Obsidian vault 打开（vault 根 = `./tmp/`）。
 - 详细规则见本机安装的 project-memory skill（如 `~/.config/opencode/skills/project-memory/`）；没装它的人以本文件的约定为准。

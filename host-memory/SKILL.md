@@ -31,7 +31,7 @@ skill 只管这套架构；具体记什么由用户自己配置。
 ## 加载后立刻做
 
 1. 读 `INDEX.md`，不存在就当空。
-2. 命中 slug：**scope** 与当前目录**相等**才算命中（嵌套子目录不命中父级 scope）；**tag** 按主题**跨目录**匹配。
+2. 命中 slug：**scope** 与当前目录**相等**才算命中（嵌套子目录不命中上层通用父目录如 `D:\Project`；但如果当前处在某个 git 仓库的子目录里，且仓库根有对应 scope，可以命中仓库根）；**tag** 按主题**跨目录**匹配。
 3. 只读命中 slug 的 `rules/<slug>.md`；要看脉络 / 待办，再读 `logs/<slug>.md` 的尾部。
 4. 命中多条就都读；**不**自动加载当前目录上级的 scope，除非用户明确指向它。**不读**未命中的 slug，**不遍历** `rules/`、`logs/`——标签只查 INDEX，不翻正文。
 5. 判断"这条该不该进 `misc`"只看 INDEX 里 `misc` 那行的摘要；觉得沾边再去读 `rules/misc.md`。
@@ -51,7 +51,7 @@ skill 只管这套架构；具体记什么由用户自己配置。
 
 ## 压实（压缩 logs）
 
-logs 只追加，会越积越长；读起来贵、噪声也大。压实把它重新收窄：**把仍有效的上提进 rules，把过时的删掉，只留近期脉络。**
+logs 只追加，会越积越长；读起来贵、噪声也大。单份 log 超过约 40 行或跨月明显发散时，可以提示用户或顺手**压实**：**把仍有效的上提进 rules，把过时的删掉，只留近期脉络。**
 
 - **只压实命中过的 slug**，绝不为压实去遍历。
 - 稳定事实（仍适用的"是什么 / 怎么操作 / 怎么维护"）上提到 `rules/<slug>.md`；已完成的 todo、被推翻的结论、纯过程流水，删。
@@ -107,8 +107,8 @@ logs 只追加，会越积越长；读起来贵、噪声也大。压实把它重
 
 - 项目内部探索过程 → project-memory（项目内 `./tmp/`）
 - chezmoi / dotfiles / age 操作 → chezmoi-config-manager；本 skill 只记"配置由 chezmoi 管理 + 状态/入口"
-- Windows 命令可靠性 → windows-shell-reliability、powershell-safe-invocation
-- GUI 操作 → computer-use
+- Windows 命令可靠性 → windows-shell-reliability
+- GUI 操作 → 对应的 computer-use skill（如 orca-computer-use）
 
 本 skill 只做台账与索引，不重抄别的 skill。
 
