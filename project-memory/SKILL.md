@@ -20,7 +20,7 @@ description: 在项目根 ./tmp/ 维护项目记忆、实验记录与当前状�
 5. **只读不建，按需建目录**。首次写入才初始化入口文件；其余目录和 `RULES.md` / `TASKS.md` 用到再建。
 6. **移动是常态，删除是例外**。退役内容移进 `archive/` 并在 `archive/LOG.md` 记一行；只有 `scratch/` 随时可删，不做批量删除。
 7. **各守各的分工**：`STATE.md` 管「现在怎样」（任务只引 `T-xxxx`，不抄详情），`TASKS.md` 管「还有啥没做」，`journal/` 管「发生了什么」，`RULES.md` 只放可执行的本机硬规则（理由留 `docs/memory/`，提取是**移动**不是复制；规则冲突先问用户，不擅自改约束）。
-8. **多 agent 只动自己的地盘，多 worktree 不共享 `./tmp/`**。并行才建 `agents/`：在 `BOARD.md` 认领即锁，中途不改 `TASKS.md` 和全局 `STATE.md`，收尾由协调者统一对账（见 `references/multi-agent.md`）；各 worktree 的 `./tmp/` 互不可见且不会自动合并，重要结论收尾显式同步。
+8. **多 agent 只动自己的地盘，多 worktree 不共享 `./tmp/`**。并行才建 `agents/`：在 `BOARD.md` 认领即锁，中途不改 `TASKS.md` 和全局 `STATE.md`，收尾由协调者统一对账（见 `references/multi-agent.md`）；各 worktree 的 `./tmp/` 互不可见且不会自动合并，重要结论收尾显式同步。长期维护（约一个月以上）的 worktree 可以有自己的 `./tmp`，是否建立由用户决定；短期并行 worktree 不建。
 
 ---
 
