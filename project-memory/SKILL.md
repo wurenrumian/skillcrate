@@ -42,7 +42,7 @@ description: 在项目根 ./tmp/ 维护项目记忆、实验记录与当前状�
 ├── experiments/
 │   └── EXP-0001-slug/   # README.md（实验卡）+ config.yaml + 提炼聚合结果 + scripts/
 ├── outputs/             # 原始运行产物（单次 run 一个目录，不覆盖）
-├── annotated/           # 代码阅读版（geeklens 产物走这里，默认单文件）
+├── annotated/           # 讲解落盘（calm-explain / geeklens 产物走这里，默认单文件）
 ├── agents/              # 多 agent 协作（并行才建）：BOARD.md + 各 agent 子目录
 ├── scripts/             # 跨实验复用的项目脚本（检查工具不放这里）
 ├── scratch/             # 唯一可随时删的草稿区
@@ -74,7 +74,7 @@ description: 在项目根 ./tmp/ 维护项目记忆、实验记录与当前状�
 | 会话收尾 | `STATE.md` | 覆盖更新现状、进行中、下一步、待决、关键链接（挂重要 `docs/` 与 `annotated/` 入口，过期移除）、已毕业（<150 行） |
 | 确认硬性规则 | `RULES.md` | **先问用户**是否立规及档位（`禁止/必须/默认`）；每条带依据链接；不重复 `AGENTS.md` |
 | 沉淀长期知识 | `docs/{memory,research,plans}/` | 须同时满足「脱离当时上下文也读得懂」且「以后会回头查」，重要文档挂入 `STATE.md`「关键链接」；`memory` 写「背景 → 决定 → 理由与代价 → 引用」，`research` 写「一句话 → 正文 → 证据 → 未决」，`plans` 写「目标 → 方案 → 备选与取舍 → 验证方式」 |
-| 代码阅读版 | `annotated/<slug>` | 围着代码讲实现（`geeklens` 产物）；带 `tags` 与源码来源（路径 + commit/日期），入口挂入 `STATE.md`「关键链接」 |
+| 讲解落盘 | `annotated/<slug>` | 不必进 `docs/` 但值得回查的讲解，不限代码（`calm-explain` 完整档、`geeklens` 阅读版）；带 `tags`，阅读版另带源码来源（路径 + commit/日期），入口挂入 `STATE.md`「关键链接」 |
 | 开新实验 | `experiments/EXP-XXXX-slug/` | 填实验卡到「方法」；原始产出放 `outputs/`，小聚合表留实验目录根 |
 | 远程增量 | `remote/YYYY-MM-DD.md` + `cursor.json` | **先写摘要、后推水位**（详流程见 `references/remote-sync.md`）；进本地记忆必须用自己的话重写 |
 | 退役 / 归档 | `archive/` + `archive/LOG.md` | 移动不删；退役文档正文留「被 X 取代」链接；`LOG.md` 追加一行（日期/原路径/去向/原因） |

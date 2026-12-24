@@ -24,7 +24,7 @@
 | 契约 | 位置 |
 |---|---|
 | 讲解风格、术语承接与命名确认、证据三档标签、篇幅跟随难度、试讲与反述（讲解类产物） | `calm-explain/SKILL.md` ← `geeklens/SKILL.md`、`informed-decision/SKILL.md` 只引用不复述 |
-| 阅读版落在 `./tmp/annotated/`、`tags` front-matter、`STATE.md` 关键链接、`archive/annotated/`、`archive/LOG.md` 归档记录 | `geeklens/SKILL.md` ↔ `project-memory/SKILL.md` + `references/` |
+| 讲解放 `./tmp/annotated/`（不限代码）、`tags` front-matter、`STATE.md` 关键链接、`archive/annotated/`、`archive/LOG.md` 归档记录 | `geeklens/SKILL.md` ↔ `project-memory/SKILL.md` + `references/`；`calm-explain/SKILL.md` 只引用不复述 |
 | 决策记录落在 `./tmp/docs/memory/`、何时记何时不记 | `informed-decision/SKILL.md` ↔ `project-memory/SKILL.md` |
 | 主机级 vs 项目级记忆的边界 | `host-memory/SKILL.md` ↔ `project-memory/SKILL.md` |
 | 术语承接、命名确认、证据三档标签（`reframe`、`sharpen` 只引用不复述）；需求成形顺序 `reframe` 定名 → `sharpen` 做深 | `calm-explain/SKILL.md` ← `reframe/SKILL.md`、`sharpen/SKILL.md`；`reframe/SKILL.md` ↔ `sharpen/SKILL.md` |

@@ -1,6 +1,6 @@
 ---
 name: geeklens
-description: 给聚焦的真实源码（功能、改动、数据流、调用链或同一契约的多种实现）做阅读版注解：逐行注释、改前/改后对照、精简对照摘录、数据结构手册；只改副本，绝不动真实源码。适用于「加注解」「逐行讲讲这段代码」「精读函数/调用链」「改前改后对照」「做份阅读版」。Annotated reading copies of focused real code, without modifying the source.
+description: 给聚焦的真实源码（功能、改动、数据流、调用链或同一契约的多种实现）做阅读版注解：逐行注释、改前/改后对照、精简对照摘录、数据结构手册；只改副本，绝不动真实源码。适用于「加注解」「逐行讲讲这段代码」「精读函数/调用链」「改前改后对照」「做份阅读版」。落盘版按 project-memory 落 ./tmp/annotated/。Annotated reading copies of focused real code, without modifying the source.
 ---
 
 # geekLens（聚焦代码阅读版）
@@ -14,14 +14,14 @@ description: 给聚焦的真实源码（功能、改动、数据流、调用链�
 ## 先选档位：对话精读 vs 落盘阅读版
 
 - **轻档（对话内精读）**：用户在聊天里丢一个函数或几十行代码，问「逐行讲讲 / 这段在干嘛」。直接给带行号和注释的精简代码 + 关键数据流/并发点说明，不落盘，也不硬套 3 条路线表和 3 道自测题。
-- **完整档（正式阅读版）**：用户明确要求「出阅读版 / 沉淀下来 / 改前改后对照 / 精读整条链路」，落盘到 `./tmp/annotated/<focus-slug>.md`（默认单文件，触发拆分门槛才建目录）。
+- **完整档（正式阅读版）**：要出正式阅读版（改前/改后对照、精读整条链路、跨多块），或讲的内容用户会回头查，即落盘到 `./tmp/annotated/<focus-slug>.md`（默认单文件，触发拆分门槛才建目录）；不必等用户说出「落盘 / 沉淀」。
 
 ---
 
 ## 与相邻 skill 的分工
 
 - **讲解风格 → `calm-explain`（强制联动，唯一来源）**：触发 `geekLens` 时必须遵循 `calm-explain` 的语气、术语承接与命名确认、证据三档标签（`[源码事实]` / `[推断]` / `[待验证]`）、篇幅跟随难度和试讲规则；这里只管代码阅读版的产物形态，不重复写风格规则。
-- **落盘与生命周期 → `project-memory`**：阅读版落在 `./tmp/annotated/`，带 `tags` front-matter，过程记 `journal/`，入口挂 `STATE.md`，退役移 `archive/annotated/` 并记 `archive/LOG.md`。若项目没启用 `project-memory`，降级放到 `./annotated/`，用 `./annotated/CHANGELOG.md` 一行一条记变更。
+- **落盘与生命周期 → `project-memory`**：讲解与阅读版（不限代码，`calm-explain` 完整档同样适用）都落在 `./tmp/annotated/<slug>.md`，带 `tags` front-matter，过程记 `journal/`，入口挂 `STATE.md`，退役移 `archive/annotated/` 并记 `archive/LOG.md`。若项目没启用 `project-memory`，降级放到 `./annotated/`，用 `./annotated/CHANGELOG.md` 一行一条记变更。
 
 ---
 
